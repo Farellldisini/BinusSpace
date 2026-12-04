@@ -266,7 +266,6 @@ export function RoomDetailPage() {
     }
   }
 
-  // Hitung preview validitas saat dragging
   let previewInfo: {
     startSlot: number;
     durationSlots: number;
@@ -468,7 +467,6 @@ export function RoomDetailPage() {
                     );
                   })}
 
-                  {/* Jadwal Kelas (Read-only) */}
                   {daySchedules.map((schedule) => {
                     const startOffset =
                       (timeToMinutes(schedule.start) - openMinutes) / 30;
@@ -493,7 +491,6 @@ export function RoomDetailPage() {
                     );
                   })}
 
-                  {/* Booking Milik User */}
                   {dayBookings.map((booking) => {
                     const startOffset =
                       (timeToMinutes(booking.startTime) - openMinutes) / 30;
@@ -556,7 +553,6 @@ export function RoomDetailPage() {
                     );
                   })}
 
-                  {/* Preview Drop saat Dragging */}
                   {previewInfo && (
                     <div
                       className={`timeline-drop-preview ${

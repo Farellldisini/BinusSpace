@@ -52,7 +52,6 @@ export function BookingModal({
 
   const [hasTriedSubmit, setHasTriedSubmit] = useState(false);
 
-  // Tutup modal saat menekan tombol Esc
   useEffect(() => {
     function handleKeyDown(e: KeyboardEvent) {
       if (e.key === 'Escape') {

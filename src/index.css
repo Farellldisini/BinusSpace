@@ -72,7 +72,6 @@ a {
   text-decoration: none;
 }
 
-/* App Shell */
 .app-shell {
   display: flex;
   min-height: 100vh;
@@ -86,7 +85,6 @@ a {
   max-width: 1360px;
 }
 
-/* Sidebar */
 .sidebar {
   width: 248px;
   flex-shrink: 0;
@@ -265,7 +263,6 @@ a {
   visibility: visible;
 }
 
-/* Common Page Header & Buttons */
 .page-header {
   display: flex;
   align-items: center;
@@ -365,7 +362,6 @@ a {
   width: 100%;
 }
 
-/* Rooms Page Filters & Grid */
 .filters-panel {
   background-color: var(--bg-surface);
   border: 1px solid var(--border-color);
@@ -598,7 +594,6 @@ a {
   font-weight: 500;
 }
 
-/* Empty State */
 .empty-box {
   background-color: var(--bg-surface);
   border: 1px dashed var(--border-strong);
@@ -625,7 +620,6 @@ a {
   color: var(--text-muted);
 }
 
-/* Room Detail Layout */
 .detail-layout {
   display: grid;
   grid-template-columns: 310px 1fr;
@@ -672,7 +666,6 @@ a {
   font-weight: 500;
 }
 
-/* Timeline Card */
 .timeline-card {
   background-color: var(--bg-surface);
   border: 1px solid var(--border-color);
@@ -968,7 +961,6 @@ a {
   border: 1px solid #cbd5e1;
 }
 
-/* Modal */
 .modal-backdrop {
   position: fixed;
   inset: 0;
@@ -1068,7 +1060,6 @@ a {
   font-size: 12.5px;
 }
 
-/* My Bookings Page */
 .tabs-bar {
   display: flex;
   align-items: center;
@@ -1149,7 +1140,6 @@ a {
   font-size: 13px;
 }
 
-/* Toast Notifications */
 .toast-container {
   position: fixed;
   top: 20px;
@@ -1218,7 +1208,6 @@ a {
   }
 }
 
-/* Not Found */
 .not-found-card {
   background-color: var(--bg-surface);
   border: 1px solid var(--border-color);

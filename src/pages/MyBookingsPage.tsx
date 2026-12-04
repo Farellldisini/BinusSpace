@@ -27,13 +27,11 @@ export function MyBookingsPage() {
       }
     });
 
-    // Tab Upcoming diurutkan dari booking yang paling dekat
     upcoming.sort(
       (a, b) =>
         a.date.localeCompare(b.date) || a.startTime.localeCompare(b.startTime)
     );
 
-    // Tab Past diurutkan dari yang terbaru selesai
     past.sort(
       (a, b) =>
         b.date.localeCompare(a.date) || b.startTime.localeCompare(a.startTime)

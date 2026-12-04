@@ -45,7 +45,6 @@ function RoomTypeIcon({ type }: { type: RoomType }) {
 function matchesBuildingFilter(roomBuilding: string, filterValue: string): boolean {
   if (!filterValue) return true;
   if (roomBuilding === filterValue) return true;
-  // Mendukung link singkat seperti ?building=A maupun ?building=Building+A
   return roomBuilding.toLowerCase() === `building ${filterValue}`.toLowerCase();
 }
 
@@ -62,13 +61,11 @@ export function RoomsPage() {
   const [searchInput, setSearchInput] = useState<string>(urlQuery);
   const [prevUrlQuery, setPrevUrlQuery] = useState<string>(urlQuery);
 
-  // Sinkronkan input search jika URL berubah (mis. Clear filters atau back/forward browser)
   if (urlQuery !== prevUrlQuery) {
     setPrevUrlQuery(urlQuery);
     setSearchInput(urlQuery);
   }
 
-  // Debounce 300ms untuk search bar sebelum memperbarui URL & hasil filter
   useEffect(() => {
     const trimmed = searchInput.trim();
     if (trimmed === urlQuery) {
