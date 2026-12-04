@@ -1,75 +1,44 @@
-# React + TypeScript + Vite
+BinusSpace adalah aplikasi web untuk mencari ruangan kampus, melihat jadwal kelas mingguan, dan melakukan booking ruangan secara lokal di browser.
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Cara Install dan Menjalankan Project
 
-Currently, two official plugins are available:
+1. Pastikan **Node.js** dan **npm** sudah terpasang.
+2. Masuk ke folder project dan install seluruh dependencies:
+   
+   / npm install /
+   
+3. Jalankan server development:
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+  / npm run dev /
 
-## React Compiler
+4. Untuk memeriksa type-checking TypeScript dan mem-build project production:
+   
+   / npm run build /
+   
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Library yang Digunakan
 
-## Expanding the ESLint configuration
+- **`react` & `react-dom`**: Library utama untuk membangun antarmuka berbasis function component.
+- **`react-router`**: Mengelola client-side routing (`/rooms`, `/rooms/:id`, `/my-bookings`, dan halaman 404 `*`) serta sinkronisasi parameter filter/search pada URL query string (`useSearchParams`).
+- **`lucide-react`**: Menyediakan ikon antarmuka (ikon sidebar, kalender, arah navigasi, dan notifikasi toast).
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Keputusan Teknis
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+1. **Pengambilan Data (`public/data/db.json`)**:
+   - Data ruangan dan jadwal kelas dimuat melalui `fetch('/data/db.json')` di dalam `AppProvider` (`src/context/appContexts.tsx`), bukan di-import langsung di kode, untuk mensimulasikan request API.
+2. **Persistensi Data di Browser (`localStorage`)**:
+   - Booking milik user disimpan pada `localStorage` dengan key `binusspace_bookings` dan divalidasi strukturnya saat dibaca ulang agar aman jika data korup.
+   - Status sidebar (expanded / minimized) disimpan di `localStorage` dengan key `binusspace_sidebar_minimized`.
+3. **Validasi Waktu & Aturan Booking Terpusat**:
+   - Seluruh konversi jam (`HH:mm` ke menit), pengecekan overlap (`startA < endB && startB < endA`), dan penanganan tanggal lokal (tanpa pergeseran zona waktu UTC) ditempatkan di `src/utils/time.ts`.
+   - Aturan validasi 1–7 dipisahkan ke `validateBookingTime` di `src/utils/bookingValidations.ts` sehingga dipakai bersama oleh **Form Booking**, **Drag & Drop**, dan **Edit Time**, sedangkan `validateBookingForm` menambahkan aturan 5 & 8 (kapasitas peserta dan panjang `purpose`).
+4. **Sinkronisasi Filter dengan URL & Debounce**:
+   - Search input pada halaman Rooms menggunakan debounce 300 ms sebelum memperbarui query parameter `q` di URL, sedangkan filter gedung, kapasitas minimal, fasilitas, dan pengurutan membaca serta menulis langsung ke `URLSearchParams` agar link hasil filter dapat dibagikan.
+5. **Drag & Drop + Aksesibilitas Non-Mouse**:
+   - Booking milik user yang belum lewat dapat dipindahkan pada timeline dengan drag-and-drop (kelipatan 30 menit dengan preview target slot dan revert + toast error jika bentrok), serta tersedia tombol **Edit time** sebagai alternatif tanpa mouse.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## Kekurangan / Batasan yang Diketahui
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
-
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
+- **Penyimpanan Lokal per Browser**: Karena tidak ada backend server, data booking hanya tersimpan di `localStorage` pada browser dan perangkat yang sama.
+- **Tampilan Desktop & Laptop**: Tata letak dioptimalkan untuk layar desktop/laptop dan belum dirancang khusus untuk layar ponsel/tablet.
+- **Penanganan Waktu Berjalan (Live Clock)**: Pengecekan apakah sebuah slot/booking sudah lewat dihitung berdasarkan waktu lokal perangkat saat render/aksi dilakukan (tidak ada auto-refresh timer setiap menit jika halaman dibiarkan terbuka sangat lama).

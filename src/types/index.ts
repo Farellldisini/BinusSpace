@@ -16,9 +16,9 @@ export interface Room {
 export interface ClassSchedule {
   id: string;
   roomId: number;
-  dayOfWeek: number; // 1 = Senin .. 6 = Sabtu, 0 = Minggu (tutup)
-  start: string;     // format "HH:mm"
-  end: string;       // format "HH:mm"
+  dayOfWeek: number; 
+  start: string;    
+  end: string;       
   title: string;
 }
 
